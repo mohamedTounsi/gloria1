@@ -32,7 +32,7 @@ export default function RootLayout({ children }) {
       >
         <CartProvider> {/* ✅ Wrap your entire app with CartProvider */}
           <Toaster position="top-center" />
-          <LoadingOverlay />
+
           {children}
         </CartProvider>
       </body>
