@@ -45,14 +45,14 @@ const Header = () => {
 
   return (
     <>
-      <div className="flex w-[80%] mx-auto justify-between items-center py-4 px-8 lg:px-16 border-b border-gray-200">
+      <div className="flex w-[80%] mx-auto justify-between items-center py-7  lg:px-16 border-b border-gray-200">
         <Menu
-          className="cursor-pointer md:hidden"
+          className="cursor-pointer md:hidden text-zinc-800"
           onClick={() => setIsOpen(true)}
         />
         <Link href="/" prefetch>
           <Image
-            src="/mirologo3.png"
+            src="/glorialogo.png"
             alt="Logo"
             width={90}
             height={90}
@@ -80,11 +80,11 @@ const Header = () => {
         <div className="flex items-center text-black gap-4">
           <Search
             onClick={() => setIsSearchOpen(!isSearchOpen)}
-            className="cursor-pointer"
+            className="cursor-pointer md:text-black text-zinc-800"
           />
           <Link href="/cart" prefetch>
             <div className="relative">
-              <ShoppingCart className="cursor-pointer" />
+              <ShoppingCart className="cursor-pointer md:text-black text-zinc-800" />
               {totalQuantity > 0 && (
                 <span className="absolute -top-2 -right-2 bg-red-600 text-white text-xs font-semibold px-1.5 py-0.5 rounded-full">
                   {totalQuantity}
@@ -109,10 +109,10 @@ const Header = () => {
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
               placeholder="Search for products..."
-              className="flex-1 bg-transparent outline-none text-sm"
+              className="flex-1 bg-transparent outline-none text-sm text-zinc-800"
             />
             <X
-              className="cursor-pointer text-gray-600 hover:text-black transition"
+              className="cursor-pointer text-zinc-800 hover:text-black transition"
               onClick={() => setIsSearchOpen(false)}
             />
           </div>
@@ -132,7 +132,7 @@ const Header = () => {
                       alt={product.title}
                       className="w-12 h-12 object-cover rounded"
                     />
-                    <span className="text-sm text-gray-800 font-medium">
+                    <span className="text-sm text-zinc-800 font-medium">
                       {product.title}
                     </span>
                   </Link>
@@ -163,19 +163,19 @@ const Header = () => {
       >
         <div className="flex justify-between items-center p-6">
           <X
-            className="cursor-pointer"
+            className="cursor-pointer text-zinc-800"
             size={32}
             onClick={() => setIsOpen(false)}
           />
           <Image
-            src="/mirologo.png"
+            src="/glorialogo.png"
             alt="Logo"
             width={100}
             height={100}
             priority
           />
         </div>
-        <ul className="flex flex-col items-center mt-20 text-2xl">
+        <ul className="flex flex-col items-center mt-20 text-2xl text-zinc-800">
           {navItems.map((item) => (
             <li
               key={item.path}
@@ -186,7 +186,7 @@ const Header = () => {
               <Link
                 href={item.path}
                 onClick={() => setIsOpen(false)}
-                className="block"
+                className="block text-zinc-800"
               >
                 {item.name}
               </Link>

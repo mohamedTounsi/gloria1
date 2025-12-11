@@ -12,6 +12,7 @@ import {
 import Image from "next/image";
 import React, { useState } from "react";
 import { useRouter } from "next/navigation";
+import { TbShoe } from "react-icons/tb";
 
 const Leftsidebar = () => {
   const [isOpen, setIsOpen] = useState(false);
@@ -23,15 +24,15 @@ const Leftsidebar = () => {
   };
 
   return (
-    <div className="lg:h-screen lg:w-[350px] h-fit w-full bg-neutral-900 z-100 sticky top-0">
+    <div className="lg:h-screen pt-15 lg:w-[350px] h-fit w-full bg-neutral-900 z-100 gap sticky top-0">
       <div className="flex flex-col items-center justify-center py-4">
         <button onClick={() => navigate("/")}>
           <Image
-            src="/mirologo3.png"
+            src="/glogowhite.png"
             alt=""
             width={125}
             height={125}
-            className=""
+            className=" mb-8"
           />
         </button>
 
@@ -45,7 +46,7 @@ const Leftsidebar = () => {
 
         {/* Navigation Items */}
         <ul
-          className={`text-white flex flex-col gap-6 pb-5 transition-all duration-300 ease-in-out ${
+          className={`text-white flex flex-col gap-10 pb-5 transition-all duration-300 ease-in-out ${
             isOpen ? "block" : "hidden"
           } lg:flex`}
         >
@@ -53,7 +54,8 @@ const Leftsidebar = () => {
             className="flex flex-col lg:flex-row items-center gap-2 hover:bg-white hover:text-black transition-all duration-300 ease-in-out px-2 py-2 rounded-md cursor-pointer"
             onClick={() => navigate("/dashboard/products")}
           >
-            <Shirt /> Products
+            <TbShoe size={25} />
+            Products
           </li>
 
           <li
